@@ -1,0 +1,123 @@
+#gemini-toc-sidebar {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 250px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 9999;
+  padding: 15px;
+  font-family: sans-serif;
+  backdrop-filter: blur(10px);
+  /* 添加过渡动画，让展开/折叠更平滑 */
+  transition: width 0.3s, height 0.3s, border-radius 0.3s, background 0.3s, padding 0.3s;
+}
+
+@media (prefers-color-scheme: dark) {
+  #gemini-toc-sidebar {
+    background: rgba(30, 30, 30, 0.95);
+    border-color: #444;
+    color: #e3e3e3;
+  }
+}
+
+/* 头部区域，设置为可拖拽的光标 */
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+  cursor: grab; /* 抓手光标 */
+  user-select: none; /* 防止拖拽时选中文本 */
+}
+.toc-header:active {
+  cursor: grabbing; /* 拖拽中的抓手光标 */
+}
+
+@media (prefers-color-scheme: dark) {
+  .toc-header { border-bottom-color: #555; }
+}
+
+.toc-title {
+  font-weight: bold;
+  font-size: 15px;
+  pointer-events: none; /* 让点击穿透到 header 上，方便拖拽 */
+}
+
+.toc-refresh {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s, transform 0.2s;
+}
+.toc-refresh:hover { background: #f0f4f9; }
+.toc-refresh:active { transform: scale(0.9); }
+@media (prefers-color-scheme: dark) {
+  .toc-refresh:hover { background: #444; }
+}
+
+.toc-list-container {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.toc-item {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #f0f4f9;
+  color: #1f1f1f;
+  transition: background 0.2s;
+}
+@media (prefers-color-scheme: dark) {
+  .toc-item { background: #2a2a2a; color: #e3e3e3; }
+}
+.toc-item:hover { background: #d3e3fd; }
+@media (prefers-color-scheme: dark) {
+  .toc-item:hover { background: #004a77; }
+}
+
+/* =========================================
+   折叠状态 (Collapsed State) 核心逻辑
+   ========================================= */
+#gemini-toc-sidebar.collapsed {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 22px 0 0 22px; /* 左侧半圆，右侧贴边 */
+  overflow: hidden;
+  right: 0 !important; /* 强制吸附在最右侧 */
+  left: auto !important; /* 清除拖拽留下的 left 值 */
+  cursor: pointer; /* 变成可点击的按钮 */
+  justify-content: center;
+  align-items: center;
+}
+
+/* 折叠时隐藏原来的内容 */
+#gemini-toc-sidebar.collapsed .toc-header,
+#gemini-toc-sidebar.collapsed .toc-list-container {
+  display: none;
+}
+
+/* 折叠时显示的图标 */
+.toc-expand-icon {
+  display: none;
+  font-size: 20px;
+  user-select: none;
+}
+#gemini-toc-sidebar.collapsed .toc-expand-icon {
+  display: block; /* 只有在折叠状态下才显示 */
+}

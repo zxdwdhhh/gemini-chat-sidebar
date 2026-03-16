@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini 侧边栏目录",
+  "version": "1.0",
+  "description": "为 Gemini 对话生成右侧快捷跳转目录",
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "css": ["style.css"],
+      "js": ["content.js"]
+    }
+  ]
+}
